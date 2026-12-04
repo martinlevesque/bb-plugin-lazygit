@@ -26,7 +26,7 @@ export default definePluginApp((app) => {
     icon: "GitBranch",
     layout: "flush",
     component: LazygitPanel,
-    run: async ({ threadId, experimental_panel }) => {
+    run: async ({ threadId, panel }) => {
       try {
         await ensureLazygit(threadId, true);
       } catch (cause) {
@@ -39,7 +39,7 @@ export default definePluginApp((app) => {
       }
       // Host-native open: replaces the "New tab" launcher (or activates the
       // existing tab) and selects it.
-      experimental_panel.openTab({
+      panel.openTab({
         tab: {
           id: "lazygit",
           context: { kind: "thread" },
